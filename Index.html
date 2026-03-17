@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(135deg,#0f0f0f,#5a0f1c);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* CONTENEDOR DE CORAZONES */
+#hearts-bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+.heart{
+    position:absolute;
+    bottom:-20px;
+    color:#ff4d6d;
+    animation: subir linear infinite;
+    opacity:0.7;
+}
+
+@keyframes subir{
+    0%{ transform: translateY(0) scale(1); }
+    100%{ transform: translateY(-110vh) scale(1.5); }
+}
+
+/* CONTENIDO ENCIMA */
+section{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    font-family: 'Great Vibes', cursive;
+    font-size:60px;
+}
+
+p{
+    max-width:600px;
+    font-size:18px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin:10px;
+    font-size:16px;
+}
+
+#btnInicio{ background:red; color:white; }
+#btnSi{ background:#ff4d6d; color:white; }
+#btnNo{
+    background:gray;
+    color:white;
+    position:absolute;
+}
+
+.hidden{ display:none; }
+
+/* GALERIA */
+.galeria{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.galeria img{
+    width:150px;
+    height:200px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.4s;
+}
+
+.galeria img:hover{
+    transform:scale(1.1);
+}
+
+/* FINAL */
+#finalRomantico{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle,#ff4d6d,#000);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:1s;
+    z-index:2;
+}
+
+#finalRomantico h1{
+    font-size:70px;
+}
+
+#finalRomantico p{
+    font-size:22px;
+    max-width:500px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- CORAZONES FONDO -->
+<div id="hearts-bg"></div>
+
+<!-- MUSICA -->
+<audio id="musica" loop>
+<source src="Sebastián Yatra - Quiero Decirte.mp3" type="audio/mp3">
+</audio>
+
+<!-- INICIO -->
+<section id="inicio">
+    <h1>Hay cosas que nunca cambian...</h1>
+    <p>Y tú... eres una de ellas 💖</p>
+    <button id="btnInicio">Haz clic...</button>
+</section>
+
+<!-- RECUERDOS -->
+<section id="recuerdo" class="hidden">
+    <h1>Recuerdos</h1>
+    <p>No todo fue perfecto... pero todo fue real.</p>
+
+    <div class="galeria">
+        <img src="Uno.jpeg">
+        <img src=  "Dos.jpeg">
+        <img src="Tres.jpeg">
+        <img src="Cuatro.jpeg">
+        <img src="Cinco.jpg">
+    </div>
+</section>
+
+<!-- SENTIMIENTOS -->
+<section id="sentimientos" class="hidden">
+    <h1>Lo que siento</h1>
+    <p>
+        No te escribo esto para presionarte...<br>
+        Lo hago porque entendí lo que valías.<br>
+        Y porque aún me gustaría intentarlo... pero mejor.
+    </p>
+</section>
+
+<!-- DECISION -->
+<section id="decision" class="hidden" style="position:relative;">
+    <h1>¿Me darías otra oportunidad?</h1>
+    <button id="btnSi">Sí 💖</button>
+    <button id="btnNo">No 😢</button>
+</section>
+
+<!-- FINAL -->
+<div id="finalRomantico">
+    <h1>💖 Gracias 💖</h1>
+    <p>
+        Prometo que esta vez será diferente...<br><br>
+        No perfecto, pero sí real, sincero y mejor.<br><br>
+        Porque contigo... siempre vale la pena intentarlo ❤️
+    </p>
+</div>
+
+<script>
+
+// MUSICA
+const musica = document.getElementById("musica");
+musica.volume = 0.3;
+
+// INICIO
+document.getElementById("btnInicio").onclick = ()=>{
+    document.getElementById("recuerdo").classList.remove("hidden");
+    window.scrollTo({top:window.innerHeight,behavior:"smooth"});
+    musica.play();
+};
+
+// SCROLL
+window.addEventListener("scroll",()=>{
+    if(window.scrollY > window.innerHeight/2){
+        document.getElementById("sentimientos").classList.remove("hidden");
+    }
+    if(window.scrollY > window.innerHeight*1.5){
+        document.getElementById("decision").classList.remove("hidden");
+    }
+});
+
+// BOTON NO
+const btnNo = document.getElementById("btnNo");
+btnNo.addEventListener("mouseover",()=>{
+    btnNo.style.left = Math.random()*80 + "%";
+    btnNo.style.top = Math.random()*80 + "%";
+});
+
+// BOTON SI
+document.getElementById("btnSi").onclick = ()=>{
+    const final = document.getElementById("finalRomantico");
+    final.style.opacity = "1";
+    final.style.pointerEvents = "auto";
+};
+
+// CORAZONES FLOTANDO SIEMPRE 💖
+const heartsContainer = document.getElementById("hearts-bg");
+
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20 + 10) + "px";
+    heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+
+},300);
+
+</script>
+
+</body>
+</html>
